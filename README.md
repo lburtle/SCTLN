@@ -1,41 +1,18 @@
-# Oscillon / SCTLN
+# SCTLN
 
-<p align="center">
-  <img width="50%" alt="Image" src="https://github.com/user-attachments/assets/769beeef-268a-46e7-bfed-89a6ee60d541" />
-</p>
-
-[![Actions Status][actions-badge]][actions-link]
-[![Documentation Status][rtd-badge]][rtd-link]
-
-[![PyPI version][pypi-version]][pypi-link]
-[![Conda-Forge][conda-badge]][conda-link]
-[![PyPI platforms][pypi-platforms]][pypi-link]
-
-<!-- SPHINX-START -->
-
-<!-- prettier-ignore-start -->
-[actions-badge]:            https://github.com/lburtle/oscillon/actions/workflows/ci.yml/badge.svg
-[actions-link]:             https://github.com/lburtle/oscillon/actions
-[conda-badge]:              https://img.shields.io/conda/vn/conda-forge/oscillon
-[conda-link]:               https://github.com/conda-forge/oscillon-feedstock
-[pypi-link]:                https://pypi.org/project/oscillon/
-[pypi-platforms]:           https://img.shields.io/pypi/pyversions/oscillon
-[pypi-version]:             https://img.shields.io/pypi/v/oscillon?include_prereleases
-[rtd-badge]:                https://readthedocs.org/projects/oscillon/badge/?version=latest
-[rtd-link]:                 https://oscillon.readthedocs.io/en/latest/?badge=latest
-[coverage-badge]:           https://codecov.io/github/lburtle/oscillon/branch/main/graph/badge.svg
-[coverage-link]:            https://codecov.io/github/lburtle/oscillon
-<!-- prettier-ignore-end -->
-
-`oscillon` is a Python implementation of Combinatorial Threshold-Linear Networks (CTLNs) and of the **SCTLN**
-(Soft-topology CTLN) method for fitting a CTLN's graph structure and dynamics to target activity with a
-gradient-free evolutionary search. This repository is the code supplement for:
+Code and results accompanying:
 
 > Landon Burtle. **"SCTLNs: Learning Graph Structure and Dynamics in Combinatorial Threshold-Linear Networks via
 > Evolution Strategies."** November 28, 2026.
 
 No arXiv preprint has been posted yet; this repository is currently the only public reference for the paper's
 methods and results.
+
+This is a snapshot of the code and outputs relevant to the paper, taken from a larger `oscillon` package
+repository that is still under active development. It is **not** meant to be installed or versioned as a
+standalone package -- there is no PyPI release, no CI, and no docs site tied to this snapshot. Treat it as a
+read-and-run code supplement: the implementation under `src/oscillon/`, the scripts that drove every number and
+figure in the paper, and the result files those scripts produced.
 
 ## Abstract
 
@@ -58,21 +35,13 @@ to produce oscillation in this setting, and a fixed cyclic topology oscillated b
 
 ## Setup
 
-The package is installed in the usual way, either with [`uv`](https://docs.astral.sh/uv/) (this project ships a
-`uv.lock`) or plain `pip`:
-
 ```bash
-uv sync                       # creates .venv and installs oscillon + dependencies
-# or
-pip install -e .
+pip install jax jaxlib numpy networkx matplotlib torch
+export PYTHONPATH=$PYTHONPATH:$(pwd)/src
 ```
 
-Core dependencies are `jax`, `jaxlib`, `numpy`, `networkx`, `matplotlib`, and `torch` (see `pyproject.toml`).
-Requires Python >= 3.10. GPU/CUDA extras are available as `oscillon[cuda12]`, `[cuda12-local]`, `[cuda13-local]`.
-
-The `experiments/` scripts described below are not part of the installed package; run them in place with the
-package on your path (`uv run python experiments/n_cycle.py` or, after `pip install -e .`, plain
-`python experiments/n_cycle.py`).
+Requires Python >= 3.10. Everything below (scripts in `experiments/`) runs against the code in `src/oscillon/`
+via that `PYTHONPATH`, the same way `SCTLN-old` worked -- nothing here needs to be `pip install`-ed as a package.
 
 Training was run on UVA Rivanna CPU nodes (8 cores, 16 GB). With the hyperparameters in Appendix A.4
 (`P = 512` candidates, 9,000 topology-search + 5,000 refinement generations, ~7.2M rollouts per run), a full
@@ -82,11 +51,7 @@ Training was run on UVA Rivanna CPU nodes (8 cores, 16 GB). With the hyperparame
 
 ```
 .
-├── docs/                          Sphinx docs (published on readthedocs; includes this README)
-├── examples/                      Minimal runnable demos of the public `oscillon` API (not the paper's figures)
-│   ├── basic_simulation.py          build a soft-topology CTLN, roll it out, plot the trajectory
-│   └── evolve_topology.py           evolve a topology against a target signal with OpenAI-ES
-├── experiments/                   Paper-specific scripts, sweep logs, and result dumps (not packaged)
+├── experiments/                   Scripts, sweep logs, and result dumps -- everything that produced the paper
 │   ├── n_cycle.py                   main discovery sweep -> Fig. 1, Fig. 5 (Sec. 4.1-4.3)
 │   ├── n_cycle_cyclic.py            seeded-initialization run -> Fig. 3, Fig. 6 (Sec. 4.1, App. A.6)
 │   ├── n_cyclic_MSE.py / .sh        z=2 sub-sweep feeding Sec. 4.1's "at z=2, 49/50" statistic
@@ -109,36 +74,35 @@ Training was run on UVA Rivanna CPU nodes (8 cores, 16 GB). With the hyperparame
 │   ├── results_random_baseline/     Sec. 5.3 records
 │   ├── results_before_bug_fix/      superseded topology-ablation results (kept for provenance)
 │   └── *.out / *.err                stdout/stderr logs from the Slurm batch runs on Rivanna
-├── src/oscillon/                  the installable `oscillon` package
-│   ├── ctln/                        topology, dynamics, graph, and readout -- the (S)CTLN model itself
-│   ├── search/                      OpenAI-ES optimizer (`es.py`) and the warm/crystallize training loop (`train.py`)
-│   ├── analysis/                    placeholder -- post-hoc analysis still lives in `experiments/` scripts
-│   ├── io/                          placeholder -- result serialization is still ad hoc in `experiments/`
-│   └── cli.py                       `oscillon simulate` smoke-test entry point
-├── tests/                          pytest unit tests for `src/oscillon`
-├── pyproject.toml / uv.lock        package metadata and locked dependencies
-├── LICENSE                         BSD-3-Clause
-└── README.md                       this file
+├── examples/                      Short runnable demos of the code, not tied to any paper figure
+│   ├── basic_simulation.py          build a soft-topology CTLN, roll it out, plot the trajectory
+│   └── evolve_topology.py           evolve a topology against a target signal with OpenAI-ES
+└── src/oscillon/                  the (S)CTLN implementation the scripts above import
+    ├── ctln/                         topology, dynamics, graph, and readout -- the (S)CTLN model itself
+    └── search/                       OpenAI-ES optimizer (`es.py`) and the warm/crystallize training loop (`train.py`)
 ```
 
-## Package overview
+The `docs/`, `tests/`, `pyproject.toml`, `uv.lock`, `noxfile.py`, and `.github/` files in this snapshot are
+inherited from the parent `oscillon` package repository's scaffolding; they're not relevant to reading or
+reproducing this paper's results and can be ignored here.
 
-The paper's model and search live in `src/oscillon/ctln` and `src/oscillon/search`:
+## Code overview
 
-- `ctln/topology.py` -- soft-gate parameterization (`BlockSoftSpec`, Eq. 3-4), hardening (Eq. 5), and the
-  asymmetric-logit initializations used in the sweeps.
-- `ctln/dynamics.py` -- forward-Euler simulation of the threshold-linear ODE (Eq. 1-2).
-- `ctln/graph.py` -- graph construction/visualization (`plot_network_graph`, used for Fig. 1a and Fig. 3).
-- `ctln/readout.py` -- closed-form ridge-regression readout (Sec. 3.1).
-- `search/es.py` -- OpenAI-ES optimizer (antithetic sampling, fitness standardization; Sec. 3.4.2).
-- `search/train.py` -- the warm/crystallize training loop and saturation-penalty schedule (Sec. 3.4.1, Alg. 1).
+- `src/oscillon/ctln/topology.py` -- soft-gate parameterization (`BlockSoftSpec`, Eq. 3-4), hardening (Eq. 5),
+  and the asymmetric-logit initializations used in the sweeps.
+- `src/oscillon/ctln/dynamics.py` -- forward-Euler simulation of the threshold-linear ODE (Eq. 1-2).
+- `src/oscillon/ctln/graph.py` -- graph construction/visualization (`plot_network_graph`, used for Fig. 1a and
+  Fig. 3).
+- `src/oscillon/ctln/readout.py` -- closed-form ridge-regression readout (Sec. 3.1).
+- `src/oscillon/search/es.py` -- OpenAI-ES optimizer (antithetic sampling, fitness standardization; Sec. 3.4.2).
+- `src/oscillon/search/train.py` -- the warm/crystallize training loop and saturation-penalty schedule
+  (Sec. 3.4.1, Alg. 1).
 
-**Two API surfaces coexist in this repo.** `examples/` demonstrates the cleaned-up, top-level public API
-(`from oscillon import SoftNetworkSpec, ...`). The scripts under `experiments/` that actually produced the
-paper's numbers instead import the lower-level `oscillon.ctln.topology.BlockSoftSpec` interface directly, which
-is the one `src/oscillon/analysis/__init__.py` and `io/__init__.py` note has not yet been fully promoted into the
-public package. Both are functionally equivalent for N=5, single-motif networks; if you're trying to exactly
-reproduce a paper number, follow the imports in the relevant `experiments/*.py` script rather than `examples/`.
+Note that `examples/` imports a newer, cleaned-up top-level interface (`from oscillon import SoftNetworkSpec,
+...`) that didn't exist when the paper's runs were produced. The `experiments/*.py` scripts that actually
+generated the paper's numbers instead import `oscillon.ctln.topology.BlockSoftSpec` directly -- if you're trying
+to exactly reproduce a paper number, follow the imports in the relevant `experiments/*.py` script, not
+`examples/`.
 
 ## Results
 
@@ -274,22 +238,13 @@ point, and checking the sign of the Jacobian's eigenvalues -- are exactly what `
 - **19/180 gradient-baseline runs are non-finite** (Table 1) -- 16 at learning rates >= 0.1 where Adam diverges,
   3 at <= 1e-4 which is undiagnosed (suspected near-degenerate readout fit); this is reported as-is in the paper,
   not a bug to fix here.
-- The package's public top-level API (`examples/`) and the internal API the paper's experiments actually use
-  (`oscillon.ctln.topology.BlockSoftSpec`, imported directly in `experiments/*.py`) have diverged; see "Package
-  overview" above.
-- Badges and `pyproject.toml` URLs point at `github.com/lburtle/oscillon`, while the paper's title page links to
-  `github.com/lburtle/SCTLN`. These have not been reconciled; check which is the live repository before relying
-  on either link.
+- `examples/` and `experiments/` import two different interfaces to the same underlying code (see "Code
+  overview" above); this is a leftover from the parent package's refactor, not something specific to the paper.
+- The paper's title page links `github.com/lburtle/SCTLN`; this snapshot was exported from the separate
+  `oscillon` package repository, so don't be surprised if internal references (e.g. in `pyproject.toml`) still
+  point at the latter.
 - All experiments are `N=5`, single-motif, with `ε=0.1, δ=0.5` fixed throughout (Sec. 6.3); the band parameters
   were not swept.
-
-## Testing / docs
-
-```bash
-nox -s tests   # pytest over src/oscillon
-nox -s lint    # pre-commit hooks
-nox -s docs    # build the Sphinx docs (which include this README)
-```
 
 ## Citation
 
