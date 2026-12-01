@@ -30,15 +30,15 @@ import networkx as nx
 import numpy as np
 from matplotlib import gridspec
 
-from oscillon.ctln.dynamics import simulate
-from oscillon.ctln.topology import (
+from sctln.ctln.dynamics import simulate
+from sctln.ctln.topology import (
     SoftNetworkSpec,
     extract_adjacency,
     gate_matrix,
     init_params_from_adjacency,
     make_param_to_model,
 )
-from oscillon.search.es import openai_es
+from sctln.search.es import openai_es
 
 script_dir = Path(__file__).parent
 output_dir = script_dir / "images"
@@ -420,7 +420,7 @@ def visualize(save_path=output_dir / "demo_plot.png"):
     )
 
     fig.suptitle(
-        f"oscillon — Recovery Experiment ({n}-cycle CTLN)",
+        f"sctln — Recovery Experiment ({n}-cycle CTLN)",
         fontsize=14,
         fontweight="bold",
     )

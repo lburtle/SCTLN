@@ -19,7 +19,7 @@ from pathlib import Path
 import jax.numpy as jnp
 import numpy as np
 
-from oscillon.ctln.dynamics import simulate
+from sctln.ctln.dynamics import simulate
 from support_sequence_analysis import hardened_weights, spec, p2m, x0, parse_seed_zstd
 from graph_rules_check import analyze_graph_rules
 

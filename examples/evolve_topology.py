@@ -1,6 +1,6 @@
 """Evolve a CTLN topology to track a target signal via OpenAI-ES.
 
-Minimal demo of oscillon.search: wrap a BlockSoftSpec in a closed-form-
+Minimal demo of sctln.search: wrap a BlockSoftSpec in a closed-form-
 readout fitness function and optimize its topology with the evolutionary
 strategy, printing the best reward per training phase.
 
@@ -14,8 +14,8 @@ import jax
 import jax.numpy as jnp
 import numpy as np
 
-from oscillon.ctln.topology import BlockSoftSpec, init_params_asymmetric
-from oscillon.search import train
+from sctln.ctln.topology import BlockSoftSpec, init_params_asymmetric
+from sctln.search import train
 
 
 def main() -> None:

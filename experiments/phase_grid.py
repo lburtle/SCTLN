@@ -4,7 +4,7 @@ import jax.numpy as jnp
 import matplotlib.pyplot as plt
 import numpy as np
 
-from oscillon.ctln.dynamics import simulate
+from sctln.ctln.dynamics import simulate
 
 
 def _field_np(W, theta, X):

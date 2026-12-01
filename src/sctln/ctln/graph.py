@@ -1,4 +1,4 @@
-# src/oscillon/ctln/graph.py
+# src/sctln/ctln/graph.py
 # Graph construction and utilities script
 
 # Used for deliberately constructing discrete graph structures

@@ -1,7 +1,7 @@
 import jax
 import jax.numpy as jnp
 
-from oscillon.ctln.readout import fit_readout
+from sctln.ctln.readout import fit_readout
 
 n_steps, burn_in = 2000, 200
 T = n_steps - burn_in

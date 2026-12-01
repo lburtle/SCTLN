@@ -20,7 +20,7 @@ import numpy as np
 from check_order_ties import compatible, group_phases
 from check_order_vs_hamiltonian import edge_matrix
 from compare_order_cutoffs import BURN_IN, WINDOW, analyze, dt, is_flat
-from oscillon.ctln.dynamics import simulate
+from sctln.ctln.dynamics import simulate
 from support_sequence_analysis import hardened_weights, spec, x0
 
 RESULTS_DIR = Path("results")

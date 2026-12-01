@@ -11,8 +11,8 @@ from pathlib import Path
 import jax.numpy as jnp
 import numpy as np
 
-from oscillon.ctln.dynamics import simulate
-from oscillon.ctln.topology import BlockSoftSpec, make_block_param_to_model
+from sctln.ctln.dynamics import simulate
+from sctln.ctln.topology import BlockSoftSpec, make_block_param_to_model
 from support_sequence_analysis import hardened_weights
 
 # --- must match n_cycle.py / support_sequence_analysis.py exactly ---

@@ -8,12 +8,6 @@ Code and results accompanying:
 No arXiv preprint has been posted yet; this repository is currently the only public reference for the paper's
 methods and results.
 
-This is a snapshot of the code and outputs relevant to the paper, taken from a larger `oscillon` package
-repository that is still under active development. It is **not** meant to be installed or versioned as a
-standalone package -- there is no PyPI release, no CI, and no docs site tied to this snapshot. Treat it as a
-read-and-run code supplement: the implementation under `src/oscillon/`, the scripts that drove every number and
-figure in the paper, and the result files those scripts produced.
-
 ## Abstract
 
 Combinatorial Threshold Linear Networks (CTLNs) are an emerging class of continuous-time Recurrent Neural
@@ -40,7 +34,7 @@ pip install jax jaxlib numpy networkx matplotlib torch
 export PYTHONPATH=$PYTHONPATH:$(pwd)/src
 ```
 
-Requires Python >= 3.10. Everything below (scripts in `experiments/`) runs against the code in `src/oscillon/`
+Requires Python >= 3.10. Everything below (scripts in `experiments/`) runs against the code in `src/sctln/`
 via that `PYTHONPATH`, the same way `SCTLN-old` worked -- nothing here needs to be `pip install`-ed as a package.
 
 Training was run on UVA Rivanna CPU nodes (8 cores, 16 GB). With the hyperparameters in Appendix A.4
@@ -51,56 +45,52 @@ Training was run on UVA Rivanna CPU nodes (8 cores, 16 GB). With the hyperparame
 
 ```
 .
-├── experiments/                   Scripts, sweep logs, and result dumps -- everything that produced the paper
-│   ├── n_cycle.py                   main discovery sweep -> Fig. 1, Fig. 5 (Sec. 4.1-4.3)
-│   ├── n_cycle_cyclic.py            seeded-initialization run -> Fig. 3, Fig. 6 (Sec. 4.1, App. A.6)
-│   ├── n_cyclic_MSE.py / .sh        z=2 sub-sweep feeding Sec. 4.1's "at z=2, 49/50" statistic
-│   ├── n_seeded_MSE.py / .sh        seeded-initialization sweep, Appendix A.6
-│   ├── gradient_baseline.py / .sh   Adam/gradient-clipping ablation -> Table 1 (Sec. 5.1)
-│   ├── topo_ablation_sweep.py       fixed-topology ablation, current version (Sec. 5.2, App. A.7)
-│   ├── soft_top_ablation.py         legacy fixed-topology ablation (superseded, kept for provenance)
-│   ├── random_substrate_baseline.py untrained-substrate baseline (Sec. 5.3)
-│   ├── hardening_analysis.py        gate-saturation / soft-vs-hardened divergence stats (Sec. 4.3)
-│   ├── recover_topology.py          recompute adjacency/Hamiltonian rate from saved edge-commitment values
-│   ├── topology_analysis.py         interior-fixed-point / Jacobian analysis helpers (App. A.2)
-│   ├── ...                          ~70 further diagnostic, analysis, and sanity-check scripts
-│   ├── images/                      all generated figures, including the ones used in the paper
-│   │   └── phase_portraits/           per-ablation phase-portrait and grid plots
-│   ├── hyperparameters/             hyperparameter dumps + `*.jsonl` sweep logs (current)
-│   ├── hyperparameters_before_bug_fix/   same, from before the z_std-handling fix (kept for provenance)
-│   ├── results/                     main sweep, gradient-baseline, and seeded-MSE result files
-│   ├── results_topo_abl_v2/         fixed acyclic-chain ablation, per-seed records + merged summary (current)
-│   ├── results_topo_abl_cycle_v2/   fixed-cycle ablation, per-seed records + merged summary (current)
-│   ├── results_random_baseline/     Sec. 5.3 records
-│   ├── results_before_bug_fix/      superseded topology-ablation results (kept for provenance)
-│   └── *.out / *.err                stdout/stderr logs from the Slurm batch runs on Rivanna
-├── examples/                      Short runnable demos of the code, not tied to any paper figure
-│   ├── basic_simulation.py          build a soft-topology CTLN, roll it out, plot the trajectory
-│   └── evolve_topology.py           evolve a topology against a target signal with OpenAI-ES
-└── src/oscillon/                  the (S)CTLN implementation the scripts above import
-    ├── ctln/                         topology, dynamics, graph, and readout -- the (S)CTLN model itself
-    └── search/                       OpenAI-ES optimizer (`es.py`) and the warm/crystallize training loop (`train.py`)
+├── experiments/                   
+│   ├── n_cycle.py                   
+│   ├── n_cycle_cyclic.py            
+│   ├── n_cyclic_MSE.py / .sh        
+│   ├── n_seeded_MSE.py / .sh        
+│   ├── gradient_baseline.py / .sh   
+│   ├── topo_ablation_sweep.py      
+│   ├── soft_top_ablation.py         
+│   ├── random_substrate_baseline.py 
+│   ├── hardening_analysis.py        
+│   ├── recover_topology.py          
+│   ├── topology_analysis.py         
+│   ├── ...                          
+│   ├── images/                      
+│   │   └── phase_portraits/           
+│   ├── hyperparameters/            
+│   ├── hyperparameters_before_bug_fix/  
+│   ├── results/                     
+│   ├── results_topo_abl_v2/         
+│   ├── results_topo_abl_cycle_v2/   
+│   ├── results_random_baseline/     
+│   ├── results_before_bug_fix/      
+│   └── *.out / *.err               
+├── examples/                      
+│   ├── basic_simulation.py          
+│   └── evolve_topology.py           
+└── src/sctln/                     
+    ├── ctln/                         
+    └── search/                       
 ```
-
-The `docs/`, `tests/`, `pyproject.toml`, `uv.lock`, `noxfile.py`, and `.github/` files in this snapshot are
-inherited from the parent `oscillon` package repository's scaffolding; they're not relevant to reading or
-reproducing this paper's results and can be ignored here.
 
 ## Code overview
 
-- `src/oscillon/ctln/topology.py` -- soft-gate parameterization (`BlockSoftSpec`, Eq. 3-4), hardening (Eq. 5),
+- `src/sctln/ctln/topology.py` -- soft-gate parameterization (`BlockSoftSpec`, Eq. 3-4), hardening (Eq. 5),
   and the asymmetric-logit initializations used in the sweeps.
-- `src/oscillon/ctln/dynamics.py` -- forward-Euler simulation of the threshold-linear ODE (Eq. 1-2).
-- `src/oscillon/ctln/graph.py` -- graph construction/visualization (`plot_network_graph`, used for Fig. 1a and
+- `src/sctln/ctln/dynamics.py` -- forward-Euler simulation of the threshold-linear ODE (Eq. 1-2).
+- `src/sctln/ctln/graph.py` -- graph construction/visualization (`plot_network_graph`, used for Fig. 1a and
   Fig. 3).
-- `src/oscillon/ctln/readout.py` -- closed-form ridge-regression readout (Sec. 3.1).
-- `src/oscillon/search/es.py` -- OpenAI-ES optimizer (antithetic sampling, fitness standardization; Sec. 3.4.2).
-- `src/oscillon/search/train.py` -- the warm/crystallize training loop and saturation-penalty schedule
+- `src/sctln/ctln/readout.py` -- closed-form ridge-regression readout (Sec. 3.1).
+- `src/sctln/search/es.py` -- OpenAI-ES optimizer (antithetic sampling, fitness standardization; Sec. 3.4.2).
+- `src/sctln/search/train.py` -- the warm/crystallize training loop and saturation-penalty schedule
   (Sec. 3.4.1, Alg. 1).
 
-Note that `examples/` imports a newer, cleaned-up top-level interface (`from oscillon import SoftNetworkSpec,
+Note that `examples/` imports a newer, cleaned-up top-level interface (`from sctln import SoftNetworkSpec,
 ...`) that didn't exist when the paper's runs were produced. The `experiments/*.py` scripts that actually
-generated the paper's numbers instead import `oscillon.ctln.topology.BlockSoftSpec` directly -- if you're trying
+generated the paper's numbers instead import `sctln.ctln.topology.BlockSoftSpec` directly -- if you're trying
 to exactly reproduce a paper number, follow the imports in the relevant `experiments/*.py` script, not
 `examples/`.
 
@@ -195,12 +185,6 @@ documented here; they are kept for provenance and are generally single-purpose.
 Figures 2 and 4 are schematic/illustrative and were not produced by any script in `experiments/`; if you have the
 original source files for them, drop them under `experiments/images/` and update this table.
 
-## Worked examples
-
-Appendix A.2's by-hand stability derivations (canonical 5-cycle in A.2.1, the discovered cycle in A.2.2) are
-symbolic and not scripted, but their numeric counterparts -- building `W`, finding the active-support fixed
-point, and checking the sign of the Jacobian's eigenvalues -- are exactly what `topology_analysis.py`'s
-`analyze_interior_fixed_point` and `recover_topology.py` do on saved runs.
 
 ## Provided results
 
@@ -216,39 +200,8 @@ point, and checking the sign of the Jacobian's eigenvalues -- are exactly what `
   and the Sec. 4.1 per-z statistics.
 - Trained parameter checkpoints (`results*/params_seed*.npy`, `results/grad_params_seed*.npy`) are included for
   most runs, unlike `SCTLN-old`'s supplement, which omitted raw checkpoints for size reasons.
-- `experiments/results_before_bug_fix/` and `experiments/hyperparameters_before_bug_fix/` -- superseded runs,
-  kept only for provenance; do not use these to reproduce the numbers in the paper.
-
-## Known caveats
-
-- **Soft vs. hardened dynamics differ substantially, by design of the experiment, not a bug** (Sec. 4.3): the
-  median divergence between soft and hardened trajectories is 0.727 (more than half the target variance) and is
-  uncorrelated with gate commitment. This is the central caveat of the paper, not an artifact of this codebase.
-- **`topo_ablation_sweep.py` ("v2") supersedes `soft_top_ablation.py`.** The original sweep's `z_std` loop did
-  not actually vary the initialization (see the docstring at the top of `topo_ablation_sweep.py`), and its
-  adjacency check read raw (masked) logits instead of the simulated weights. `results_topo_abl_v2/` and
-  `results_topo_abl_cycle_v2/` are the corrected results; `results_before_bug_fix/` and `soft_top_ablation.py`
-  are kept only for provenance.
-- **Two runs are conservatively excluded from the 148/150 emergence count** (Sec. 4.2): seed 31 at `z=3` and
-  seed 46 at `z=2` oscillate on a 3-neuron subset that excludes neuron 0, and the emergence criterion reads
-  period off neuron 0 specifically. Reading it off the most active neuron instead would give 150/150.
-- **`experiments/results/seeded_mse_runs.jsonl` as committed reflects `n_seeded_MSE.sh`'s `{1..10}` seed loop**,
-  not the full 30-seed sweep reported in Appendix A.6; re-run with a wider range to reproduce the exact
-  paper statistics.
-- **19/180 gradient-baseline runs are non-finite** (Table 1) -- 16 at learning rates >= 0.1 where Adam diverges,
-  3 at <= 1e-4 which is undiagnosed (suspected near-degenerate readout fit); this is reported as-is in the paper,
-  not a bug to fix here.
-- `examples/` and `experiments/` import two different interfaces to the same underlying code (see "Code
-  overview" above); this is a leftover from the parent package's refactor, not something specific to the paper.
-- The paper's title page links `github.com/lburtle/SCTLN`; this snapshot was exported from the separate
-  `oscillon` package repository, so don't be surprised if internal references (e.g. in `pyproject.toml`) still
-  point at the latter.
-- All experiments are `N=5`, single-motif, with `ε=0.1, δ=0.5` fixed throughout (Sec. 6.3); the band parameters
-  were not swept.
 
 ## Citation
-
-No arXiv entry exists yet. Until one is posted, cite the repository directly:
 
 ```bibtex
 @misc{burtle2026sctln,

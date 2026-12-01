@@ -2,16 +2,16 @@ import jax
 import jax.numpy as jnp
 import numpy as np
 
-from oscillon.ctln.dynamics import simulate
-from oscillon.ctln.readout import apply_readout, fit_readout
-from oscillon.ctln.topology import (
+from sctln.ctln.dynamics import simulate
+from sctln.ctln.readout import apply_readout, fit_readout
+from sctln.ctln.topology import (
     BlockSoftSpec,
     init_block_params_from_adjacency,
     make_block_param_to_model,
     init_params_asymmetric,
 )
-from oscillon.search.es import openai_es
-from oscillon.ctln.graph import NetworkSpec, MotifSpec
+from sctln.search.es import openai_es
+from sctln.ctln.graph import NetworkSpec, MotifSpec
 
 N = 3
 dt, n_steps, burn_in = 0.1, 2000, 500  # long burn_in: let transient die, judge the tail
@@ -88,8 +88,8 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 from phase_portrait import plot_phase_portrait
 
-from oscillon.ctln.graph import plot_network_graph
-from oscillon.ctln.topology import block_gate_matrix, extract_block_adjacency
+from sctln.ctln.graph import plot_network_graph
+from sctln.ctln.topology import block_gate_matrix, extract_block_adjacency
 
 out = Path(__file__).parent / "images"
 out.mkdir(exist_ok=True)
@@ -197,7 +197,7 @@ diagnose_fixed_point(W_star, theta_star, x_star)
 #  DISCOVERY SWEEP: can ES find a fixed point from random asymmetric init?
 # ======================================================================
 
-from oscillon.ctln.topology import extract_block_adjacency, init_params_asymmetric
+from sctln.ctln.topology import extract_block_adjacency, init_params_asymmetric
 
 
 def contains_directed_cycle(A, N):

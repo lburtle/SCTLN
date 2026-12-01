@@ -24,11 +24,11 @@ import numpy as np
 from support_sequence_analysis import hardened_weights, spec, p2m, x0, parse_seed_zstd
 from graph_rules_check import measured_fixedpoint_support
 from diagnose_boundedness import hard_len1_is_genuine_fixedpoint
-from oscillon.ctln.dynamics import simulate
-from oscillon.ctln.readout import fit_readout  # <-- adjust if your import path differs
-from oscillon.ctln.dynamics import simulate
-from oscillon.ctln.graph import MotifSpec, NetworkSpec, plot_network_graph
-from oscillon.ctln.topology import (
+from sctln.ctln.dynamics import simulate
+from sctln.ctln.readout import fit_readout  # <-- adjust if your import path differs
+from sctln.ctln.dynamics import simulate
+from sctln.ctln.graph import MotifSpec, NetworkSpec, plot_network_graph
+from sctln.ctln.topology import (
     BlockSoftSpec,
     block_gate_matrix,
     extract_block_adjacency,

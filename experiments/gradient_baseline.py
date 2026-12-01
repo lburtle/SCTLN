@@ -8,7 +8,7 @@ import jax.numpy as jnp
 
 # imports: build spec, p2m builder, init, simulate, cycle_emerged, analyze_interior_fixed_point
 
-from oscillon.ctln.topology import (
+from sctln.ctln.topology import (
     BlockSoftSpec,
     block_gate_matrix,
     extract_block_adjacency,
@@ -16,8 +16,8 @@ from oscillon.ctln.topology import (
     init_params_asymmetric
 )
 
-from oscillon.ctln.dynamics import simulate
-from oscillon.ctln.graph import MotifSpec, NetworkSpec
+from sctln.ctln.dynamics import simulate
+from sctln.ctln.graph import MotifSpec, NetworkSpec
 
 from topology_analysis import analyze_interior_fixed_point
 

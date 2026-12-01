@@ -15,7 +15,7 @@ import sys
 import numpy as np
 
 # --- rebuild the same spec used in the sweep so edge order matches ---
-from oscillon.ctln.topology import BlockSoftSpec
+from sctln.ctln.topology import BlockSoftSpec
 
 path = sys.argv[1]
 N = int(sys.argv[2]) if len(sys.argv) > 2 else 5

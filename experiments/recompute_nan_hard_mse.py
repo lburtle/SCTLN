@@ -27,11 +27,11 @@ import jax.numpy as jnp
 
 from support_sequence_analysis import hardened_weights, spec, x0
 
-from oscillon.ctln.dynamics import simulate
-from oscillon.ctln.graph import MotifSpec, NetworkSpec, plot_network_graph
-from oscillon.search.train import train
-from oscillon.ctln.readout import apply_readout, fit_readout
-from oscillon.ctln.topology import (
+from sctln.ctln.dynamics import simulate
+from sctln.ctln.graph import MotifSpec, NetworkSpec, plot_network_graph
+from sctln.search.train import train
+from sctln.ctln.readout import apply_readout, fit_readout
+from sctln.ctln.topology import (
     BlockSoftSpec,
     block_gate_matrix,
     extract_block_adjacency,

@@ -6,9 +6,9 @@ from dataclasses import dataclass
 import jax
 import jax.numpy as jnp
 
-from oscillon.ctln.dynamics import simulate
-from oscillon.ctln.readout import apply_readout, fit_readout
-from oscillon.ctln.topology import (
+from sctln.ctln.dynamics import simulate
+from sctln.ctln.readout import apply_readout, fit_readout
+from sctln.ctln.topology import (
     BlockSoftSpec,
     clipped_saturation_penalty,
     gate_saturation_penalty,

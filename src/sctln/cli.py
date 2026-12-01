@@ -1,8 +1,8 @@
-"""oscillon — command-line entry point.
+"""sctln — command-line entry point.
 
-Optional convenience CLI around the public API. Currently exposes a single
+Optional convenience CLI around the top-level API. Currently exposes a single
 `simulate` subcommand that builds a random soft-topology CTLN and rolls it
-out, as a smoke test that the installed package works end to end.
+out, as a smoke test that the code imports and runs end to end.
 """
 
 from __future__ import annotations
@@ -13,7 +13,7 @@ from typing import Sequence
 import jax
 import numpy as np
 
-from oscillon import SoftNetworkSpec, __version__, init_params, make_param_to_model, simulate
+from sctln import SoftNetworkSpec, __version__, init_params, make_param_to_model, simulate
 
 
 def _simulate(args: argparse.Namespace) -> None:
@@ -29,12 +29,12 @@ def _simulate(args: argparse.Namespace) -> None:
     xs = simulate(W, theta, x0, dt=args.dt, n_steps=args.steps)
 
     final = np.asarray(xs[-1])
-    print(f"oscillon {__version__}: simulated n={args.n} for {args.steps} steps")
+    print(f"sctln {__version__}: simulated n={args.n} for {args.steps} steps")
     print(f"final state: {np.round(final, 4)}")
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="oscillon", description=__doc__)
+    parser = argparse.ArgumentParser(prog="sctln", description=__doc__)
     parser.add_argument("--version", action="version", version=__version__)
 
     subparsers = parser.add_subparsers(dest="command", required=True)

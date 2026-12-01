@@ -1,8 +1,8 @@
 import jax
 import jax.numpy as jnp
 import optax
-from oscillon.ctln.dynamics import simulate
-from oscillon.ctln.readout import fit_readout, apply_readout
+from sctln.ctln.dynamics import simulate
+from sctln.ctln.readout import fit_readout, apply_readout
 
 def gradient_baseline(
     p2m, params0, x0, targets, *,

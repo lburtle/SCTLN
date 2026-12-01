@@ -1,20 +1,13 @@
 """Copyright (c) 2026 Landon Burtle. All rights reserved.
 
-oscillon: A Python machine learning implementation for CTLN models.
+sctln: CTLN / SCTLN model and training code for the SCTLN paper.
 """
 
 from __future__ import annotations
 
-from importlib.metadata import PackageNotFoundError, version
+__version__ = "0.1.0"
 
-from ._version import version as __version__
-
-try:
-    __version__ = version("oscillon")
-except PackageNotFoundError:
-    __version__ = "unknown"
-
-from oscillon.ctln import (
+from sctln.ctln import (
     SoftNetworkSpec,
     build_W,
     extract_adjacency,
@@ -23,7 +16,7 @@ from oscillon.ctln import (
     make_param_to_model,
     simulate,
 )
-from oscillon.search import openai_es
+from sctln.search import openai_es
 
 __all__ = [
     "SoftNetworkSpec",

@@ -6,14 +6,14 @@
 import jax
 import jax.numpy as jnp
 
-from oscillon.ctln.dynamics import simulate
-from oscillon.ctln.topology import (
+from sctln.ctln.dynamics import simulate
+from sctln.ctln.topology import (
     SoftNetworkSpec,
     extract_adjacency,
     init_params,
     make_param_to_model,
 )
-from oscillon.search.es import openai_es
+from sctln.search.es import openai_es
 
 
 def main():

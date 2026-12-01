@@ -3,7 +3,7 @@ import matplotlib.pyplot as plt
 import jax
 import jax.numpy as jnp
 
-from oscillon.ctln.dynamics import simulate
+from sctln.ctln.dynamics import simulate
 
 
 def _field(W, theta, X):

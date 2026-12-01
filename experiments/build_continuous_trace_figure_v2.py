@@ -33,7 +33,7 @@ import matplotlib.pyplot as plt
 from support_sequence_analysis import hardened_weights, spec, p2m, x0, parse_seed_zstd
 from graph_rules_check import measured_fixedpoint_support
 from diagnose_boundedness import hard_len1_is_genuine_fixedpoint
-from oscillon.ctln.dynamics import simulate
+from sctln.ctln.dynamics import simulate
 
 BURN_IN = 200
 REF_PERIOD = 2.0 * np.pi

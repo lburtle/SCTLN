@@ -30,7 +30,7 @@ import numpy as np
 import jax.numpy as jnp
 
 from support_sequence_analysis import hardened_weights, spec, p2m, x0, parse_seed_zstd
-from oscillon.ctln.dynamics import simulate
+from sctln.ctln.dynamics import simulate
 from diagnose_boundedness import hard_len1_is_genuine_fixedpoint
 
 BURN_IN = 200

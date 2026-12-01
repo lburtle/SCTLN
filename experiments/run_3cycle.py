@@ -2,10 +2,10 @@ import jax
 import jax.numpy as jnp
 import numpy as np
 
-from oscillon.ctln.topology import BlockSoftSpec, init_block_params_from_adjacency
-from oscillon.ctln.graph import MotifSpec, NetworkSpec
-from oscillon.search.train import train
-from oscillon.ctln.readout import apply_readout
+from sctln.ctln.topology import BlockSoftSpec, init_block_params_from_adjacency
+from sctln.ctln.graph import MotifSpec, NetworkSpec
+from sctln.search.train import train
+from sctln.ctln.readout import apply_readout
 
 from pathlib import Path
 
@@ -45,9 +45,9 @@ result = train(
 print("final reward:", result.history[-1])
 
 import matplotlib.pyplot as plt
-from oscillon.ctln.dynamics import simulate
+from sctln.ctln.dynamics import simulate
 
-from oscillon.ctln.topology import make_block_param_to_model
+from sctln.ctln.topology import make_block_param_to_model
 
 p2m = make_block_param_to_model(spec)
 W, theta = p2m(params0)
@@ -88,14 +88,14 @@ if len(peaks) > 1:
     print("cycle period (steps):", period_steps, " -> time:", period_steps * dt)
 print("target period (time):", 2 * np.pi, " target period (steps):", 2 * np.pi / dt)
 
-from oscillon.ctln.topology import extract_block_adjacency
+from sctln.ctln.topology import extract_block_adjacency
 
 A_learned = extract_block_adjacency(spec, result.params)  # (3, 3) bool
 print("Learned adjacency:\n", A_learned.astype(int))
 
 
-from oscillon.ctln.graph import plot_network_graph
-from oscillon.ctln.topology import block_gate_matrix
+from sctln.ctln.graph import plot_network_graph
+from sctln.ctln.topology import block_gate_matrix
 
 G = block_gate_matrix(spec, result.params)
 plot_network_graph(G, theta=np.asarray(result.theta), save_path="images/learned_graph.png")

@@ -6,11 +6,11 @@ import jax.numpy as jnp
 import matplotlib.pyplot as plt
 import numpy as np
 
-from oscillon.ctln.dynamics import simulate
-from oscillon.ctln.graph import MotifSpec, NetworkSpec, plot_network_graph
-from oscillon.search.train import train
-from oscillon.ctln.readout import apply_readout, fit_readout
-from oscillon.ctln.topology import (
+from sctln.ctln.dynamics import simulate
+from sctln.ctln.graph import MotifSpec, NetworkSpec, plot_network_graph
+from sctln.search.train import train
+from sctln.ctln.readout import apply_readout, fit_readout
+from sctln.ctln.topology import (
     BlockSoftSpec,
     block_gate_matrix,
     clipped_block_param_to_model,
@@ -283,7 +283,7 @@ else:
 # ======================================================================
 from topology_analysis import analyze_interior_fixed_point
 
-from oscillon.ctln.topology import extract_block_adjacency, init_params_asymmetric_direct
+from sctln.ctln.topology import extract_block_adjacency, init_params_asymmetric_direct
 
 
 def cycle_emerged(W_t, theta_t, x0, dt, n_steps, burn_in, min_amp=0.05):

@@ -27,10 +27,10 @@ import numpy as np
 
 from diagnose_boundedness import hard_len1_is_genuine_fixedpoint
 from graph_rules_check import measured_fixedpoint_support
-from oscillon.ctln.dynamics import simulate
+from sctln.ctln.dynamics import simulate
 from support_sequence_analysis import hardened_weights, spec, x0, parse_seed_zstd
 
-RESULTS_DIR = Path("/scratch/xfd3tf/oscillon/examples/results")
+RESULTS_DIR = Path("/scratch/xfd3tf/sctln/examples/results")
 RECORDS_PATH = RESULTS_DIR / "uniform_pop512.json"
 
 dt = 0.1

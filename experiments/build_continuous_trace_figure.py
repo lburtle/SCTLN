@@ -26,7 +26,7 @@ import jax.numpy as jnp
 import matplotlib.pyplot as plt
 
 from support_sequence_analysis import hardened_weights, spec, p2m, x0, parse_seed_zstd
-from oscillon.ctln.dynamics import simulate
+from sctln.ctln.dynamics import simulate
 
 BURN_IN = 200
 REF_PERIOD = 2.0 * np.pi

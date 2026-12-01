@@ -21,7 +21,7 @@ import jax.numpy as jnp
 import numpy as np
 
 from check_order_vs_hamiltonian import edge_matrix
-from oscillon.ctln.dynamics import simulate
+from sctln.ctln.dynamics import simulate
 from support_sequence_analysis import hardened_weights, spec
 
 RESULTS_DIR = Path("results")

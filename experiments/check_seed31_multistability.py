@@ -33,7 +33,7 @@ import numpy as np
 
 from analyze_hardened_oscillators import sim  # noqa: F401  (imports the setup too)
 from compare_period_and_order import BURN_IN, WINDOW, dt, is_flat
-from oscillon.ctln.dynamics import simulate
+from sctln.ctln.dynamics import simulate
 from support_sequence_analysis import hardened_weights, spec, x0
 
 RESULTS_DIR = Path("results")

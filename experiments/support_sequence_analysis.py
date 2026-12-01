@@ -19,8 +19,8 @@ import jax
 import jax.numpy as jnp
 import numpy as np
 
-from oscillon.ctln.dynamics import simulate
-from oscillon.ctln.topology import BlockSoftSpec, make_block_param_to_model
+from sctln.ctln.dynamics import simulate
+from sctln.ctln.topology import BlockSoftSpec, make_block_param_to_model
 
 # --- must match the spec that produced the saved params (from n_cycle.py) ---
 N = 5

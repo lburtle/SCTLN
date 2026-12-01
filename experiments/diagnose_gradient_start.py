@@ -26,8 +26,8 @@ import jax
 import jax.numpy as jnp
 import numpy as np
 
-from oscillon.ctln.dynamics import simulate
-from oscillon.ctln.readout import apply_readout, fit_readout
+from sctln.ctln.dynamics import simulate
+from sctln.ctln.readout import apply_readout, fit_readout
 
 
 def diagnose_gradient_start(p2m, params0, x0, targets, *, dt, n_steps, burn_in, ridge,

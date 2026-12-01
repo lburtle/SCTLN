@@ -32,17 +32,17 @@ import jax
 import jax.numpy as jnp
 import numpy as np
 
-from oscillon.ctln.dynamics import simulate
-from oscillon.ctln.graph import MotifSpec
-from oscillon.ctln.readout import apply_readout, fit_readout
-from oscillon.ctln.topology import (
+from sctln.ctln.dynamics import simulate
+from sctln.ctln.graph import MotifSpec
+from sctln.ctln.readout import apply_readout, fit_readout
+from sctln.ctln.topology import (
     BlockSoftSpec,
     block_gate_matrix,
     init_block_params_from_adjacency,
     init_params_asymmetric,
     make_fixed_topology_p2m,
 )
-from oscillon.search.train import train
+from sctln.search.train import train
 from topology_analysis import analyze_interior_fixed_point
 
 # ---------------------------------------------------------------- protocol (matches the main sweep) ----

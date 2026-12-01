@@ -30,8 +30,8 @@ from pathlib import Path
 import jax.numpy as jnp
 import numpy as np
 
-from oscillon.ctln.dynamics import simulate
-from oscillon.ctln.readout import apply_readout, fit_readout
+from sctln.ctln.dynamics import simulate
+from sctln.ctln.readout import apply_readout, fit_readout
 from topo_ablation_sweep import (BURN_IN, DELTA, DT, EPS, N, N_STEPS, REF_PERIOD, RIDGE, THETA_INIT, X0,
                                  cycle_emerged, make_targets, measure_period)
 

@@ -2,11 +2,11 @@ import jax
 import jax.numpy as jnp
 import numpy as np
 
-from oscillon.ctln.topology import BlockSoftSpec, init_block_params_from_adjacency, make_block_param_to_model
-from oscillon.ctln.graph import MotifSpec, NetworkSpec
-from oscillon.ctln.dynamics import simulate
-from oscillon.ctln.readout import fit_readout, apply_readout
-from oscillon.search.es import openai_es
+from sctln.ctln.topology import BlockSoftSpec, init_block_params_from_adjacency, make_block_param_to_model
+from sctln.ctln.graph import MotifSpec, NetworkSpec
+from sctln.ctln.dynamics import simulate
+from sctln.ctln.readout import fit_readout, apply_readout
+from sctln.search.es import openai_es
 
 N = 4
 dt, n_steps, burn_in = 0.1, 1500, 500          # long burn_in: let transient die, judge the tail
@@ -61,8 +61,8 @@ dxdt = -x_star + np.maximum(np.asarray(W_star) @ x_star + np.asarray(theta_star)
 print("||dx/dt|| at x*:", np.linalg.norm(dxdt))            # -> near zero
 
 import matplotlib.pyplot as plt
-from oscillon.ctln.topology import extract_block_adjacency, block_gate_matrix
-from oscillon.ctln.graph import plot_network_graph
+from sctln.ctln.topology import extract_block_adjacency, block_gate_matrix
+from sctln.ctln.graph import plot_network_graph
 
 from phase_grid import plot_phase_grid
 from phase_portrait import plot_phase_portrait

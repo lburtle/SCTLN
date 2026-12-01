@@ -13,7 +13,7 @@ from __future__ import annotations
 import jax
 import matplotlib.pyplot as plt
 
-from oscillon import SoftNetworkSpec, init_params, make_param_to_model, simulate
+from sctln import SoftNetworkSpec, init_params, make_param_to_model, simulate
 
 
 def main() -> None:

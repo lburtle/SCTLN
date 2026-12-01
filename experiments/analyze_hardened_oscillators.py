@@ -28,7 +28,7 @@ from compare_period_and_order import (
     BURN_IN, WINDOW, PERIOD_TOL, analyze, cyclic_order, dt, is_flat,
 )
 from check_order_vs_hamiltonian import edge_matrix, is_cycle, null_fraction
-from oscillon.ctln.dynamics import simulate
+from sctln.ctln.dynamics import simulate
 from support_sequence_analysis import hardened_weights, spec, p2m, x0, parse_seed_zstd
 
 RESULTS_DIR = Path("results")
